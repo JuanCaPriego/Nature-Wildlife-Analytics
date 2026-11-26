@@ -50,7 +50,8 @@ def protected_zones_stantization(mapping: str, mappings: dict[str, dict], datafr
             pl.col("certification").cast(pl.Utf8),
             pl.col("owner").cast(pl.Utf8),
             pl.col("surface").cast(pl.Float64),
-            pl.col("is_endangered?").cast(pl.Boolean)
+            pl.col("is_endangered?").cast(pl.Boolean),
+            pl.lit(mapping).alias('source')
         )
         .select( 
             [
@@ -61,7 +62,8 @@ def protected_zones_stantization(mapping: str, mappings: dict[str, dict], datafr
                 "certification",
                 "owner",
                 "surface",
-                "is_endangered?"
+                "is_endangered?",
+                "source"
             ]
     )
     )
@@ -82,7 +84,8 @@ def protected_zones_concat(path: str,json_path: str = "src/data_mapping.json"):
         "certification": pl.Utf8,
         "owner": pl.Utf8,
         "surface": pl.Float64,
-        "is_endangered?": pl.Boolean
+        "is_endangered?": pl.Boolean,
+        "source": pl.Utf8
     })  
 
     # get the standarized versions  

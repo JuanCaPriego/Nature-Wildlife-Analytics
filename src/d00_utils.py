@@ -46,3 +46,7 @@ def write_log(cat: str, info: str, timestamp: pendulum.datetime = pendulum.now()
             writer.writerow(headers)
         writer.writerow([cat, info, timestamp.format('YYYY-MM-DD HH:mm:ss')])
     return None
+
+def validate_duplicates():
+
+    return
